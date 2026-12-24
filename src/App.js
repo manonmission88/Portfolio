@@ -5,7 +5,7 @@ import Page from './shared/Page';
 import './styles/site.css';
 
 export default function App() {
-  return <BrowserRouter>
+  return <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
     <Routes>
       <Route element={<SiteLayout routes={routes}/>}>
         <Route index element={<Navigate replace to="/about"/>}/>

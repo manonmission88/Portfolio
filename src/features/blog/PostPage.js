@@ -10,7 +10,7 @@ function PostBody({ slug }) {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch('/posts/' + encodeURIComponent(slug) + '.md', { signal: controller.signal });
+        const response = await fetch(process.env.PUBLIC_URL + '/posts/' + encodeURIComponent(slug) + '.md', { signal: controller.signal });
         if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
           throw new Error('Post unavailable');
         }

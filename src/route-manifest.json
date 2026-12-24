@@ -1,0 +1,11 @@
+[
+  { "id": "about", "path": "/about", "label": "About" },
+  { "id": "experience", "path": "/experience", "label": "Experiences" },
+  { "id": "projects", "path": "/projects", "label": "Projects" },
+  { "id": "publications", "path": "/publications", "label": "Publications" },
+  { "id": "researchRedirect", "path": "/research" },
+  { "id": "blog", "path": "/blog", "label": "Blog" },
+  { "id": "activities", "path": "/activities", "label": "Activities" },
+  { "id": "cv", "path": "/cv", "label": "CV" },
+  { "id": "contact", "path": "/contact", "label": "Contact" }
+]

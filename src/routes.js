@@ -10,15 +10,21 @@ import Archive from './features/blog/Archive';
 import PostPage from './features/blog/PostPage';
 import { postPath } from './paths';
 
+import routeManifest from './route-manifest.json';
+
+const pages = {
+  about: About,
+  experience: Experience,
+  projects: Projects,
+  publications: Publications,
+  researchRedirect: () => <Navigate replace to="/publications"/>,
+  blog: Archive,
+  activities: Activities,
+  cv: CV,
+  contact: Contact
+};
+
 export const routes = [
-  { path: '/about', label: 'About', Page: About },
-  { path: '/experience', label: 'Experiences', Page: Experience },
-  { path: '/projects', label: 'Projects', Page: Projects },
-  { path: '/publications', label: 'Publications', Page: Publications },
-  { path: '/research', Page: () => <Navigate replace to="/publications"/> },
-  { path: '/blog', label: 'Blog', Page: Archive },
-  { path: '/activities', label: 'Activities', Page: Activities },
-  { path: '/cv', label: 'CV', Page: CV },
-  { path: '/contact', label: 'Contact', Page: Contact },
+  ...routeManifest.map(route => ({ ...route, Page: pages[route.id] })),
   { path: postPath, Page: PostPage }
 ];
