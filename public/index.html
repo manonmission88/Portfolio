@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/image.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a5fb4" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (_) { /* Use the system preference when storage is unavailable. */ }
+    </script>
     <meta
       name="description"
       content="Manish Niure - Software Engineer Portfolio"

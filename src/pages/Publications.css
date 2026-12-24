@@ -1,0 +1,43 @@
+.pub-year { margin-block: 1rem; }
+.pub-year:last-child { margin-bottom: 0; }
+.pub-year > h2 {
+  color: var(--accent);
+  border-bottom: var(--rule);
+  margin: 0;
+  padding-block-end: .4rem;
+  font-variant-numeric: tabular-nums;
+}
+.pub-entry { padding-block: var(--entry-space); }
+.pub-entry + .pub-entry { border-top: var(--rule); }
+.pub-entry--illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+.pub-thumbnail { width: 100%; height: auto; border: var(--rule); }
+.pub-copy { min-width: 0; }
+.pub-copy h3 { margin: 0 0 .45rem; }
+.pub-copy p { margin-block: .2rem; }
+.pub-venue, .pub-meta { color: var(--muted); }
+.pub-meta { font-size: .9rem; }
+.pub-actions { display: flex; flex-wrap: wrap; align-items: start; gap: .45rem; margin-top: .75rem; }
+.pub-actions a, .pub-actions summary {
+  display: block;
+  width: fit-content;
+  border: 1px solid var(--accent);
+  border-radius: .25rem;
+  color: var(--accent);
+  padding: .15rem .6rem;
+  font-size: .875rem;
+  text-decoration: none;
+}
+.pub-actions summary { display: list-item; cursor: pointer; }
+.pub-actions a:hover, .pub-actions summary:hover { text-decoration: underline; }
+.pub-actions details[open] { flex-basis: 100%; min-width: 0; }
+.pub-actions details[open] summary { margin-bottom: .5rem; }
+.pub-actions pre { max-width: 100%; overflow-x: auto; border: var(--rule); padding: .8rem; }
+@media (max-width: 540px) {
+  .pub-entry--illustrated { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .pub-thumbnail { max-width: 9rem; }
+}

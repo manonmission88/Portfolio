@@ -1,3 +1,5 @@
+import awsPDF from './images/Certificate.pdf';
+import codepathPDF from './images/Manish Niure.pdf';
 import sideQuest from './images/side-quest.png';
 import metaAbcs from './images/meta-abcs.png';
 import marketMadness from './images/market_madness.png';
@@ -10,13 +12,13 @@ import codepathCertificate from './images/codepath.png';
 export const certificates = [
     {
         title: "AWS AI Practitioner Challenge",
-        file: "/Certificate.pdf",
+        file: awsPDF,
         icon: "🏆",
         image: udacityCertificate
     },
     {
         title: "Codepath Foundation of AI Engineering",
-        file: "/Manish Niure.pdf",
+        file: codepathPDF,
         icon: "🎓",
         image: codepathCertificate
     }

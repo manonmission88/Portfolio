@@ -1,0 +1,45 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { published } from './catalog';
+import Markdown from './Markdown';
+
+function PostBody({ slug }) {
+  const [body, setBody] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch('/posts/' + encodeURIComponent(slug) + '.md', { signal: controller.signal });
+        if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+          throw new Error('Post unavailable');
+        }
+        const text = await response.text();
+        if (!controller.signal.aborted) setBody(text);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, [slug]);
+  if (failed) return <p role="alert">This post could not be loaded. Please refresh to try again.</p>;
+  if (body === null) return <p role="status">Loading post…</p>;
+  return <Markdown markdown={body}/>;
+}
+
+export default function PostPage() {
+  const { slug } = useParams();
+  const post = published.find(item => item.slug === slug);
+  const poetry = post?.category === 'Poetry';
+  return <div className="article-main">
+    <Link to="/blog">← Blog archive</Link>
+    {post ? <article>
+      <p className="eyebrow">{post.category} · {post.date}</p><h1>{post.title}</h1>
+      {post.author && <p className="byline">By {post.author}</p>}
+      {!poetry && <p className="article-excerpt">{post.excerpt}</p>}
+      <div className={poetry ? 'markdown-body poetry' : 'markdown-body'}><PostBody key={slug} slug={slug}/></div>
+      {!!post.tags?.length && <p className="tags">Tags: {post.tags.join(', ')}</p>}
+    </article> : <h1>Post not found</h1>}
+  </div>;
+}

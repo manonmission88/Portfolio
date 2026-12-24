@@ -13,7 +13,7 @@ import soniqueGif from './images/sonique.gif'
 const analogCodeMHeightPredictor = 'https://raw.githubusercontent.com/manonmission88/Analog-Code-mHeight-Predictor/main/NeuralNetworkArchitect.png'
 const ragSearchEngineOptimized = 'https://opengraph.githubassets.com/1/manonmission88/rag-search-engine-optimized'
 const videoGameMediaPreview = 'https://docs.google.com/presentation/d/1pBqeLKiaycfHTwmi-NljR0T5tSLgQ9603DnWae3AXiE/export/png'
-const projectData = [,
+const projectData = [
     {
         id: "project-13",
         img: soniqueGif,
