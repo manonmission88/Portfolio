@@ -38,8 +38,8 @@ export const teaching = [
         {
             company: "Texas A&M University",
             role: "Grader — CSCE 678: Distributed Systems and Cloud Computing",
-            sortDate: "2027-09",
-            date: "Fall 2027 (upcoming)",
+            sortDate: "2026-08",
+            date: "Spring 2026",
             details: [
                 "Grade coursework for a class of 79 students.",
                 "Create knowledge checks to assess students’ understanding of distributed systems concepts."
