@@ -30,7 +30,6 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_URL: ${{ steps.pages.outputs.base_path }}
-      - run: node scripts/pages-entrypoints.cjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build

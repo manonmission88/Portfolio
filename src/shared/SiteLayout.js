@@ -1,3 +1,4 @@
+import { updateHead } from "../seo";
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import ThemePicker from './ThemePicker';
@@ -11,10 +12,11 @@ function Navigation({ routes }) {
 
 export default function SiteLayout({ routes }) {
   const { pathname } = useLocation();
+  useEffect(() => updateHead(pathname), [pathname]);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return <div className="site-shell">
     <header className="site-header">
-      <Link className="wordmark" to="/about">{profile.name}</Link>
+      <Link className="wordmark" to="/">{profile.name}</Link>
       <Navigation routes={routes}/>
       <ThemePicker/>
     </header>

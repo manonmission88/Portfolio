@@ -17,7 +17,7 @@ const pages = {
   experience: Experience,
   projects: Projects,
   publications: Publications,
-  researchRedirect: () => <Navigate replace to="/publications"/>,
+
   blog: Archive,
   activities: Activities,
   cv: CV,
@@ -25,6 +25,6 @@ const pages = {
 };
 
 export const routes = [
-  ...routeManifest.map(route => ({ ...route, Page: pages[route.id] })),
+  ...routeManifest.map(route => ({ ...route, Page: route.redirect ? () => <Navigate replace to={route.redirect}/> : pages[route.id] })),
   { path: postPath, Page: PostPage }
 ];

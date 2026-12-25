@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { published } from './catalog';
 import Markdown from './Markdown';
 
+export const InitialPost = createContext(null);
+
 function PostBody({ slug }) {
-  const [body, setBody] = useState(null);
+  const initial = useContext(InitialPost);
+  const [body, setBody] = useState(initial?.slug === slug ? initial.body : null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
+    if (body !== null) return;
     const controller = new AbortController();
     async function load() {
       try {
@@ -22,7 +26,7 @@ function PostBody({ slug }) {
     }
     load();
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, body]);
   if (failed) return <p role="alert">This post could not be loaded. Please refresh to try again.</p>;
   if (body === null) return <p role="status">Loading post…</p>;
   return <Markdown markdown={body}/>;

@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FiMonitor, FiSun, FiMoon } from 'react-icons/fi';
 
 const modes = ['system', 'light', 'dark'];
 const icons = { system: FiMonitor, light: FiSun, dark: FiMoon };
 
 export default function ThemePicker() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'system');
+  const [theme, setTheme] = useState(() => 'system');
+
+  useEffect(() => { setTheme(document.documentElement.dataset.theme || "system"); }, []);
 
   const value = modes[(modes.indexOf(theme) + 1) % modes.length];
   const Icon = icons[theme];
