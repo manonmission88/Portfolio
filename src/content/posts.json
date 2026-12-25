@@ -1,5 +1,15 @@
 [
   {
+    "slug": "reinforcement-learning",
+    "title": "Reinforcement Learning: From Bellman Equations to Learning Agents",
+    "author": "Manish Niure",
+    "date": "2026-12-24",
+    "category": "Learning Notes",
+    "excerpt": "What I learned about rewards, exploration, and the timing of updates while working through reinforcement learning algorithms in PyTorch.",
+    "tags": ["Reinforcement Learning", "PyTorch"],
+    "status": "published"
+  },
+  {
     "slug": "turn-around",
     "title": "Turn Around",
     "author": "Manish Niure",

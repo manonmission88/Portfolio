@@ -55,6 +55,12 @@ footer { padding-block: 1rem; color: var(--muted); font-size: .85rem; }
 .filters button.selected { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .article-main article { max-width: 65ch; margin: 1rem auto 0; }
 .markdown-body { border-top: var(--rule); margin-top: 1rem; padding-top: .75rem; overflow-wrap: break-word; }
+.markdown-body pre, .markdown-body .katex-display { overflow-x: auto; overflow-wrap: normal; }
+.markdown-body pre { padding: 1rem; background: #f5f6f8; color: #24292f; font-size: .9rem; }
+.markdown-body .token.keyword { color: #7834a4; }
+.markdown-body .token.function { color: #005b9b; }
+.markdown-body .token.number, .markdown-body .token.boolean { color: #9c3c17; }
+.markdown-body .token.operator { color: #00665b; }
 .poetry { font: clamp(1.125rem, 2vw, 1.25rem)/1.7 var(--serif); }
 .poetry p { margin: 0 0 1.55em; }
 @media (prefers-reduced-motion: no-preference) {

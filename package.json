@@ -15,6 +15,8 @@
     "@tsparticles/react": "^3.0.0",
     "framer-motion": "^11.0.20",
     "iconify": "^1.4.0",
+    "katex": "https://registry.npmjs.org/katex/-/katex-0.16.18.tgz",
+    "prismjs": "https://registry.npmjs.org/prismjs/-/prismjs-1.30.0.tgz",
     "reacct": "^0.0.1-security",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
