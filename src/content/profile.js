@@ -7,13 +7,9 @@ export const profile = {
     stress: 'Stress the second syllable.'
   },
   fields: 'Computer Science · Engineering · Research',
-  role: 'M.S. Computer Science student at Texas A&M University',
+  role: 'Master’s in Computer Science',
   bio: [
-    'My name is Manish Niure. I graduated from Howard University in May 2025 with a degree in Computer Science and am currently pursuing my ',
-    { text: 'Master of Science in Computer Science' },
-    ' at ',
-    { text: 'Texas A&M University' },
-    ' in College Station, TX. I am passionate about using software engineering, machine learning, and computer vision to solve real-world challenges. During my undergraduate studies, I interned at ',
+    'My name is Manish Niure. I graduated from Howard University in May 2025 with a degree in Computer Science and am currently pursuing my master’s degree in Computer Science at Texas A&M University in College Station, TX. I am passionate about using software engineering, machine learning, and computer vision to solve real-world challenges. During my undergraduate studies, I interned at ',
     { text: 'Meta' },
     ' and ',
     { text: 'Amazon' },
