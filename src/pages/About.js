@@ -29,7 +29,7 @@ export default function About() {
       <blockquote className="motto"><p>{intro}<br/><strong>{english}</strong>{translation}<br/><strong>{sanskrit}</strong></p><p>{reflection}</p></blockquote>
     </section>
     <section className="section"><Heading>News</Heading><News items={news}/></section>
-    <section className="section"><Heading>Latest writing</Heading><p>Learning notes, reflections, and poetry.</p>
+    <section className="section"><Heading>Latest writing</Heading>
       <PostList posts={published.slice(0,3)}/><Link to="/blog">Browse the blog archive →</Link>
     </section>
   </>;
