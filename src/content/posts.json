@@ -1,5 +1,16 @@
 [
   {
+    "slug": "waiting-for-my-rainbow",
+    "title": "Waiting for My Rainbow",
+    "author": "Manish Niure",
+    "date": "2026-12-30",
+    "category": "Reflections",
+    "excerpt": "On the arithmetic of age, the paradox of ambition, and the geometry of becoming",
+    "tags": ["Age", "Ambition", "Personal Growth"],
+    "status": "published",
+    "externalUrl": "https://manonmission1001.substack.com/p/waiting-for-my-rainbow"
+  },
+  {
     "slug": "reinforcement-learning",
     "title": "Reinforcement Learning: From Bellman Equations to Learning Agents",
     "author": "Manish Niure",

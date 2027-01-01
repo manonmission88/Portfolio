@@ -42,7 +42,7 @@ const urls = new Set();
 for (const page of pages) {
   if (urls.has(page.path)) throw new Error('Duplicate route ' + page.path);
   urls.add(page.path);
-  const initial = page.post ? {
+  const initial = page.post && !page.post.externalUrl ? {
     slug: page.post.slug,
     body: fs.readFileSync(path.join(build, 'posts', page.post.slug + '.md'), 'utf8')
   } : null;

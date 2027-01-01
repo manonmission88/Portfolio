@@ -42,7 +42,9 @@ export default function PostPage() {
       <p className="eyebrow">{post.category} · {post.date}</p><h1>{post.title}</h1>
       {post.author && <p className="byline">By {post.author}</p>}
       {!poetry && <p className="article-excerpt">{post.excerpt}</p>}
-      <div className={poetry ? 'markdown-body poetry' : 'markdown-body'}><PostBody key={slug} slug={slug}/></div>
+      {post.externalUrl
+        ? <p><a href={post.externalUrl} target="_blank" rel="noreferrer">Read “{post.title}” on Substack ↗</a></p>
+        : <div className={poetry ? 'markdown-body poetry' : 'markdown-body'}><PostBody key={slug} slug={slug}/></div>}
       {!!post.tags?.length && <p className="tags">Tags: {post.tags.join(', ')}</p>}
     </article> : <h1>Post not found</h1>}
   </div>;
